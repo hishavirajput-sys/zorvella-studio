@@ -10,7 +10,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 const nitroConfig = {
-  preset: "node-server",
+  preset: process.env.NETLIFY === "true" ? "netlify" : "node-server",
   routeRules: {
     "/assets/**": {
       headers: {
